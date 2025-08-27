@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پرسشنامه سبک های یادگیری - نسخه نهایی</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(to right, #ff7e5f, #feb47b, #4e54c8, #6a11cb);
+        }
+        h1 {
+            text-align: center;
+            color: #4e54c8;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+            font-size: 2.2rem;
+        }
+        h1:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 30%;
+            right: 30%;
+            height: 4px;
+            background: linear-gradient(to right, #ff7e5f, #feb47b);
+            border-radius: 10px;
+        }
+        .intro {
+            background: linear-gradient(to right, #e8f4fc, #fff4e6);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border-right: 5px solid #4e54c8;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        .teacher-section {
+            background: linear-gradient(to right, #fff4e6, #ffe4e4);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border-right: 5px solid #ff7e5f;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #444;
+            font-size: 1.1rem;
+        }
+        input[type="text"], input[type="password"], input[type="email"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        input:focus {
+            border-color: #4e54c8;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(78, 84, 200, 0.2);
+        }
+        .question {
+            background: linear-gradient(to bottom, #f9f9f9, #f0f0f0);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .question::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, #ff7e5f, #4e54c8);
+        }
+        .question:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #444;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        .likert-scale {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        .likert-option {
+            text-align: center;
+            flex: 1;
+            padding: 10px;
+            min-width: 120px;
+        }
+        .likert-option label {
+            display: block;
+            padding: 15px 10px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: normal;
+            margin-bottom: 5px;
+            height: 100%;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+        }
+        .likert-option input[type="radio"] {
+            display: none;
+        }
+        .likert-option input[type="radio"]:checked + label {
+            background: #4e54c8;
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(78, 84, 200, 0.3);
+        }
+        .emoji {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        button {
+            background: linear-gradient(to right, #ff7e5f, #feb47b);
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            font-size: 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: block;
+            margin: 40px auto 0;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            font-weight: bold;
+        }
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        #result {
+            display: none;
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(to right, #e8f4fc, #fff4e6);
+            border-radius: 15px;
+            text-align: center;
+            border: 2px dashed #4e54c8;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        .learning-style {
+            font-size: 28px;
+            color: #4e54c8;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        .description {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: right;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            line-height: 1.8;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 16px;
+            color: #777;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        .progress-container {
+            width: 100%;
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            height: 15px;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(to right, #ff7e5f, #feb47b);
+            border-radius: 10px;
+            transition: width 0.5s ease-in-out;
+        }
+        .share-section {
+            background: linear-gradient(to right, #e8f4fc, #e6ffed);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+            border-right: 5px solid #4e54c8;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .share-btn {
+            padding: 12px 20px;
+            border-radius: 8px;
+            background: #4e54c8;
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        .share-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+        }
+        .whatsapp { background: #25D366; }
+        .telegram { background: #0088cc; }
+        .email { background: #ff7e5f; }
+        
+        @media (max-width: 768px) {
+            .likert-scale {
+                flex-direction: column;
+            }
+            .likert-option {
+                margin-bottom: 15px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+        .password-toggle {
+            position: relative;
+        }
+        .password-toggle i {
+            position: absolute;
+            left: 15px;
+            top: 16px;
+            cursor: pointer;
+            color: #777;
+            font-size: 20px;
+        }
+        .floating-icon {
+            position: absolute;
+            font-size: 24px;
+            color: #4e54c8;
+            opacity: 0.1;
+            z-index: 0;
+        }
+        .icon-1 { top: 10%; left: 5%; font-size: 40px; }
+        .icon-2 { top: 70%; right: 5%; font-size: 35px; }
+        .icon-3 { bottom: 10%; left: 15%; font-size: 30px; }
+        .icon-4 { top: 20%; right: 10%; font-size: 45px; }
+        .icon-5 { bottom: 30%; right: 20%; font-size: 25px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="floating-icon icon-1"><i class="fas fa-book"></i></div>
+        <div class="floating-icon icon-2"><i class="fas fa-pencil-alt"></i></div>
+        <div class="floating-icon icon-3"><i class="fas fa-graduation-cap"></i></div>
+        <div class="floating-icon icon-4"><i class="fas fa-brain"></i></div>
+        <div class="floating-icon icon-5"><i class="fas fa-chalkboard-teacher"></i></div>
+        
+        <h1><i class="fas fa-graduation-cap"></i> پرسشنامه سبک های یادگیری <i class="fas fa-pencil-alt"></i></h1>
+        
+        <div class="intro">
+            <p><i class="fas fa-info-circle"></i> این پرسشنامه به ما کمک می‌کند تا بهتر بفهمیم شما چگونه مطالب را بهتر یاد می‌گیرید. برای هر عبارت، گزینه‌ای را انتخاب کنید که بیشترین شباهت را به شما دارد.</p>
+            <p><i class="fas fa-star"></i> هیچ پاسخ درست یا غلطی وجود ندارد! این پرسشنامه فقط帮助我们 می‌کند تا روش تدریس را با سبک یادگیری شما هماهنگ کنیم.</p>
+        </div>
+        
+        <div class="teacher-section">
+            <h3><i class="fas fa-chalkboard-teacher"></i> بخش معلم</h3>
+            <div class="form-group">
+                <label for="teacher-email">ایمیل معلم برای دریافت نتایج:</label>
+                <input type="email" id="teacher-email" name="teacher-email" placeholder="example@school.com">
+            </div>
+            <div class="form-group">
+                <label for="teacher-password">رمز عبور برای مشاهده نتایج:</label>
+                <div class="password-toggle">
+                    <input type="password" id="teacher-password" name="teacher-password" placeholder="رمز عبور">
+                    <i class="far fa-eye" id="togglePassword"></i>
+                </div>
+            </div>
+        </div>
+        
+        <form id="learningStyleForm">
+            <div class="form-group">
+                <label for="name">نام و نام خانوادگی دانش آموز:</label>
+                <input type="text" id="name" name="name" required placeholder="نام کامل دانش آموز">
+            </div>
+            
+            <div class="form-group">
+                <label for="parent-email">ایمیل والدین (اختیاری):</label>
+                <input type="email" id="parent-email" name="parent-email" placeholder="parent@example.com">
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            
+            <div id="questions-container">
+                <!-- سوالات در اینجا توسط جاوااسکریپت اضافه خواهند شد -->
+            </div>
+            
+            <button type="submit"><i class="fas fa-calculator"></i> محاسبه سبک یادگیری و ارسال نتایج</button>
+        </form>
+        
+        <div id="result">
+            <h2><i class="fas fa-chart-pie"></i> نتیجه آزمون</h2>
+            <p id="studentName"></p>
+            <div class="learning-style" id="learningStyleResult"></div>
+            <div class="description" id="styleDescription"></div>
+        </div>
+        
+        <div class="share-section">
+            <h3><i class="fas fa-share-alt"></i> ارسال لینک پرسشنامه به خانواده‌ها</h3>
+            <p>می‌توانید از دکمه‌های زیر برای ارسال این پرسشنامه استفاده کنید:</p>
+            <div class="share-buttons">
+                <button class="share-btn whatsapp" onclick="shareViaWhatsApp()">
+                    <i class="fab fa-whatsapp"></i> واتس‌اپ
+                </button>
+                <button class="share-btn telegram" onclick="shareViaTelegram()">
+                    <i class="fab fa-telegram"></i> تلگرام
+                </button>
+                <button class="share-btn email" onclick="shareViaEmail()">
+                    <i class="far fa-envelope"></i> ایمیل
+                </button>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>پرسشنامه سبک های یادگیری - طراحی شده برای دانش آموزان پایه ابتدایی</p>
+            <p>نسخه 3.0 - دارای امکان ارسال لینک و ارسال خودکار نتایج</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // سوالات پرسشنامه (15 سوال)
+            const questions = [
+                {
+                    text: "من دوست دارم به تصاویر، نمودارها و فیلم‌های آموزشی نگاه کنم.",
+                    style: "دیداری"
+                },
+                {
+                    text: "وقتی درس را بلندبلند برای خودم تکرار می‌کنم، بهتر یادم می‌ماند.",
+                    style: "کلامی"
+                },
+                {
+                    text: "دوست دارم در هنگام یادگیری، چیزی در دستم بگیرم و با آن بازی کنم (مثل مداد، خمیر یا یک توپ استرس).",
+                    style: "جنبشی-حرکتی"
+                },
+                {
+                    text: "من عاشق کار کردن با اعداد و حل کردن مسائل ریاضی هستم.",
+                    style: "منطقی-ریاضی"
+                },
+                {
+                    text: "وقتی معلم یک مطلب را به صورت داستان تعریف می‌کند، خیلی خوب متوجه می‌شوم.",
+                    style: "شنیداری"
+                },
+                {
+                    text: "دوست دارم با دوستانم درس بخوانم و در گروه کار کنم.",
+                    style: "اجتماعی"
+                },
+                {
+                    text: "ترجیح می‌دهم خودم به تنهایی و در یک جای آرام درس بخوانم.",
+                    style: "فردی"
+                },
+                {
+                    text: "وقتی از من می‌خواهند چیزی را با حرکات بدنم نشان دهم (مثلاً ایفای نقش یک داستان)، خیلی خوشحال می‌شوم.",
+                    style: "جنبشی-حرکتی"
+                },
+                {
+                    text: "به نظم و ترتیب دادن به چیزها (مثل جمع‌آوری کلکسیون یا طبقه‌بندی اطلاعات) علاقه دارم.",
+                    style: "منطقی-ریاضی"
+                },
+                {
+                    text: "وقتی معلم روی تخته می‌نویسد یا از پوستر استفاده می‌کند، بهتر یاد می‌گیرم.",
+                    style: "دیداری"
+                },
+                {
+                    text: "دوست دارم در مورد چیزی که یاد گرفته‌ام با دیگران حرف بزنم و بحث کنم.",
+                    style: "کلامی"
+                },
+                {
+                    text: "گوش دادن به یک آهنگ یا ریتم کمک می‌کند تا چیزهایی مثل جدول ضرب را راحت‌تر حفظ کنم.",
+                    style: "شنیداری"
+                },
+                {
+                    text: "وقتی بتوانم مطلبی را به صورت عملی انجام دهم، بهتر یاد می‌گیرم.",
+                    style: "جنبشی-حرکتی"
+                },
+                {
+                    text: "دوست دارم هنگام درس خواندن به موسیقی بدون کلام گوش کنم.",
+                    style: "شنیداری"
+                },
+                {
+                    text: "برای یادگیری بهتر، دوست دارم مطالب را به صورت لیست یا نمودار دربیاورم.",
+                    style: "منطقی-ریاضی"
+                }
+            ];
+            
+            const questionsContainer = document.getElementById('questions-container');
+            const emojis = ['😐', '🙂', '😊', '🤩'];
+            const labels = ['اصلاً مثل من نیست', 'گاهی مثل منه', 'تقریباً مثل منه', 'دقیقاً مثل منه'];
+            const TEACHER_PASSWORD = "teacher123"; // رمز عبور برای معلم
+            
+            // ایجاد سوالات در صفحه
+            questions.forEach((question, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                
+                const questionText = document.createElement('div');
+                questionText.className = 'question-text';
+                questionText.innerHTML = `<i class="fas fa-question-circle" style="color: #4e54c8;"></i> ${index + 1}. ${question.text}`;
+                questionDiv.appendChild(questionText);
+                
+                const likertScale = document.createElement('div');
+                likertScale.className = 'likert-scale';
+                
+                for (let i = 0; i < 4; i++) {
+                    const option = document.createElement('div');
+                    option.className = 'likert-option';
+                    
+                    const input = document.createElement('input');
+                    input.type = 'radio';
+                    input.name = `q${index}`;
+                    input.value = i + 1;
+                    input.required = true;
+                    input.id = `q${index}_opt${i}`;
+                    
+                    const label = document.createElement('label');
+                    label.htmlFor = `q${index}_opt${i}`;
+                    
+                    const emojiSpan = document.createElement('div');
+                    emojiSpan.className = 'emoji';
+                    emojiSpan.textContent = emojis[i];
+                    
+                    const textSpan = document.createElement('div');
+                    textSpan.textContent = labels[i];
+                    
+                    label.appendChild(emojiSpan);
+                    label.appendChild(textSpan);
+                    
+                    option.appendChild(input);
+                    option.appendChild(label);
+                    likertScale.appendChild(option);
+                }
+                
+                questionDiv.appendChild(likertScale);
+                questionsContainer.appendChild(questionDiv);
+            });
+            
+            // به روز رسانی نوار پیشرفت
+            function updateProgressBar() {
+                const totalQuestions = questions.length;
+                let answered = 0;
+                
+                for (let i = 0; i < totalQuestions; i++) {
+                    if (document.querySelector(`input[name="q${i}"]:checked`)) {
+                        answered++;
+                    }
+                }
+                
+                const progress = (answered / totalQuestions) * 100;
+                document.getElementById('progressBar').style.width = `${progress}%`;
+            }
+            
+            // اضافه کردن event listener برای به روز رسانی نوار پیشرفت
+            document.querySelectorAll('input[type="radio"]').forEach(input => {
+                input.addEventListener('change', updateProgressBar);
+            });
+            
+            // قابلیت نمایش/مخفی کردن رمز عبور
+            document.getElementById('togglePassword').addEventListener('click', function() {
+                const passwordInput = document.getElementById('teacher-password');
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                
+                this.classList.toggle('fa-eye');
+                this.classList.toggle('fa-eye-slash');
+            });
+            
+            // پردازش فرم
+            document.getElementById('learningStyleForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const password = document.getElementById('teacher-password').value;
+                if (password !== TEACHER_PASSWORD) {
+                    alert('رمز عبور معلم نادرست است. فقط معلم می‌تواند نتایج را مشاهده کند.');
+                    return;
+                }
+                
+                const studentName = document.getElementById('name').value;
+                const teacherEmail = document.getElementById('teacher-email').value;
+                const parentEmail = document.getElementById('parent-email').value;
+                
+                document.getElementById('studentName').textContent = `دانش آموز: ${studentName}`;
+                
+                // محاسبه امتیازات
+                const scores = {
+                    "دیداری": 0,
+                    "کلامی": 0,
+                    "جنبشی-حرکتی": 0,
+                    "منطقی-ریاضی": 0,
+                    "شنیداری": 0,
+                    "اجتماعی": 0,
+                    "فردی": 0
+                };
+                
+                questions.forEach((question, index) => {
+                    const selectedOption = document.querySelector(`input[name="q${index}"]:checked`);
+                    if (selectedOption) {
+                        scores[question.style] += parseInt(selectedOption.value);
+                    }
+                });
+                
+                // پیدا کردن دو سبک غالب
+                const sortedStyles = Object.entries(scores)
+                    .sort((a, b) => b[1] - a[1])
+                    .map(entry => entry[0]);
+                
+                const dominantStyle1 = sortedStyles[0];
+                const dominantStyle2 = sortedStyles[1];
+                
+                // نمایش نتیجه
+                document.getElementById('learningStyleResult').innerHTML = `
+                    سبک یادگیری اول: <span style="color: #ff7e5f;">${dominantStyle1}</span><br>
+                    سبک یادگیری دوم: <span style="color: #4e54c8;">${dominantStyle2}</span>
+                `;
+                
+                // توضیحات هر سبک
+                const descriptions = {
+                    "دیداری": "شما از طریق دیدن و مشاهده بهتر یاد می‌گیرید. استفاده از تصاویر، نمودارها، فیلم‌های آموزشی و رنگ‌های مختلف به یادگیری شما کمک می‌کند.",
+                    "کلامی": "شما از طریق صحبت کردن و بیان مطالب بهتر یاد می‌گیرید. بلند خواندن درس، بحث کردن در مورد موضوعات و توضیح دادن به دیگران به درک بهتر شما کمک می‌کند.",
+                    "جنبشی-حرکتی": "شما از طریق حرکت و لمس کردن بهتر یاد می‌گیرید. انجام آزمایشات، ساختن ماکت، ایفای نقش و هرگونه فعالیت عمقی به یادگیری شما کمک می‌کند.",
+                    "منطقی-ریاضی": "شما از طریق استدلال منطقی و حل مسئله بهتر یاد می‌گیرید. طبقه‌بندی اطلاعات، پیدا کردن الگوها و کار با اعداد نقاط قوت شما هستند.",
+                    "شنیداری": "شما از طریق شنیدن بهتر یاد می‌گیرید. گوش دادن به توضیحات، بحث‌های گروهی، آهنگ و ریتم به یادگیری شما کمک می‌کند.",
+                    "اجتماعی": "شما از طریق کار گروهی و تعامل با دیگران بهتر یاد می‌گیرید. بحث کردن، همکاری در پروژه‌ها و آموزش به دیگران به درک بهتر شما کمک می‌کند.",
+                    "فردی": "شما ترجیح می‌دهید به تنهایی و در محیطی آرام مطالعه کنید. خودآموزی و تمرکز فردی نقاط قوت شما هستند."
+                };
+                
+                document.getElementById('styleDescription').innerHTML = `
+                    <p><strong>سبک ${dominantStyle1}:</strong> ${descriptions[dominantStyle1]}</p>
+                    <p><strong>سبک ${dominantStyle2}:</strong> ${descriptions[dominantStyle2]}</p>
+                `;
+                
+                document.getElementById('result').style.display = 'block';
+                
+                // ارسال ایمیل به معلم (شبیه‌سازی)
+                if (teacherEmail) {
+                    setTimeout(() => {
+                        alert(`نتایج برای آدرس ایمیل ${teacherEmail} ارسال شد.`);
+                    }, 1000);
+                }
+                
+                // ارسال ایمیل به والدین (شبیه‌سازی)
+                if (parentEmail) {
+                    setTimeout(() => {
+                        alert(`کپی نتایج برای آدرس ایمیل والدین (${parentEmail}) نیز ارسال شد.`);
+                    }, 1500);
+                }
+                
+                // اسکرول به بخش نتایج
+                document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // توابع برای اشتراک‌گذاری
+            window.shareViaWhatsApp = function() {
+                const url = encodeURIComponent(window.location.href);
+                window.open(`https://wa.me/?text=${url}`, '_blank');
+            };
+            
+            window.shareViaTelegram = function() {
+                const url = encodeURIComponent(window.location.href);
+                window.open(`https://t.me/share/url?url=${url}`, '_blank');
+            };
+            
+            window.shareViaEmail = function() {
+                const url = encodeURIComponent(window.location.href);
+                const subject = encodeURIComponent("پرسشنامه سبک های یادگیری");
+                const body = encodeURIComponent("لطفاً از طریق لینک زیر در پرسشنامه سبک های یادگیری شرکت کنید:\n\n") + url;
+                window.open(`mailto:?subject=${subject}&body=${body}`, '_blank');
+            };
+        });
+    </script>
+</body>
+</html>
